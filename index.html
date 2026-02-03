@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verification</title>
+  <style>
+    body { font-family: Arial; text-align: center; background:#111; color:#fff }
+    input, button { padding:10px; margin:10px }
+    .hide { display:none }
+  </style>
+</head>
+<body>
+
+<h2>🔐 Token Verification</h2>
+
+<div id="page1">
+  <input id="token" placeholder="Paste Bot Token">
+  <br>
+  <button onclick="verifyToken()">VERIFY</button>
+</div>
+
+<div id="page2" class="hide">
+  <h3>✅ Token Verified</h3>
+  <p>Wait <span id="time">20</span> seconds...</p>
+</div>
+
+<div id="page3" class="hide">
+  <h3>🔑 Your Final Code</h3>
+  <h2 id="finalCode"></h2>
+  <p>Paste this code in bot</p>
+</div>
+
+<script>
+let timer = 20;
+
+function verifyToken() {
+  let t = document.getElementById("token").value;
+  if (t.length < 6) {
+    alert("Invalid token");
+    return;
+  }
+
+  // MANUAL BOT VERIFY STEP
+  alert("Now go to bot and type /verify");
+
+  document.getElementById("page1").classList.add("hide");
+  document.getElementById("page2").classList.remove("hide");
+
+  let interval = setInterval(() => {
+    timer--;
+    document.getElementById("time").innerText = timer;
+    if (timer <= 0) {
+      clearInterval(interval);
+      generateCode();
+    }
+  }, 1000);
+}
+
+function generateCode() {
+  document.getElementById("page2").classList.add("hide");
+  document.getElementById("page3").classList.remove("hide");
+
+  let code = Math.random().toString(16).substr(2,6).toUpperCase();
+  document.getElementById("finalCode").innerText = code;
+}
+</script>
+
+</body>
+</html>
